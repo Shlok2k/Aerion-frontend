@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import { Sun, Zap, Droplets, IndianRupee } from "lucide-react";
+import pmkusumImage from "../assets/images/pmkusumimages.jpg";
 
 export default function KusumPage() {
     const theme = 'light'
@@ -53,7 +54,7 @@ export default function KusumPage() {
                   fontSize: '2.25rem',
                   fontWeight: 'bold',
                   marginBottom: '1.5rem',
-                  color: '#ffffff'
+                  color: '#111827'
                 }}>
                   For PM KUSUM Yojana
                 </h1>
@@ -62,14 +63,14 @@ export default function KusumPage() {
                   fontWeight: '600',
                   marginBottom: '1.5rem',
                   lineHeight: '1.25',
-                  color: '#ffffff'
+                  color: '#111827'
                 }}>
-                  Empowering Farmers, Powering India – Harness the Sun with <span style={{ color: '#fed7aa' }}>PM-KUSUM Yojana</span>!
+                  Empowering Farmers, Powering India – Harness the Sun with <span style={{ color: '#b91c1c' }}>PM-KUSUM Yojana</span>!
                 </p>
                 <p style={{
                   fontSize: '1.125rem',
                   marginBottom: '2rem',
-                  color: 'rgba(255, 255, 255, 0.9)'
+                  color: '#ffffff'
                 }}>
                   India's largest and most trusted brand for the Kusum projects.
                 </p>
@@ -542,13 +543,9 @@ export default function KusumPage() {
               <div style={{ flex: '0 0 380px', display: 'flex', justifyContent: 'center' }}>
                 <div style={{ backgroundColor: '#ffffff', padding: '1rem', borderRadius: '0.75rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)', overflow: 'hidden', width: '100%' }}>
                   <img 
-                    src="https://images.unsplash.com/photo-1559302996-0d084d7c3fb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                    alt="Solar panels in agricultural field"
+                    src={pmkusumImage}
+                    alt="Solar project under development"
                     style={{ width: '100%', height: '240px', borderRadius: '0.5rem', objectFit: 'cover', display: 'block' }}
-                    onError={(e) => {
-                      const target = e.target;
-                      target.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCA4MDAgNDAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjlmOWY5Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIHN0eWxlPSJmaWxsOiNmMzMzO2ZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNnB4O3RleHQtYW5jaG9yOm1pZGRsZSI+U29sYXIgSW1hZ2U8L3RleHQ+PC9zdmc+';
-                    }}
                   />
                 </div>
               </div>
@@ -950,91 +947,6 @@ export default function KusumPage() {
           </div>
         </section>
 
-        {/* 10-Day Money Back Guarantee Strip */}
-        <section style={{ padding: '3rem 1rem', backgroundColor: '#ffffff' }}>
-          <div style={{ maxWidth: '72rem', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-              <h2 style={{ fontSize: '1.75rem', fontWeight: '700', margin: 0, color: '#111827' }}>
-                10-Day <span style={{ color: '#2563eb' }}>Money</span>{' '}
-                <span style={{ color: '#ea580c' }}>Back Guarantee</span>
-              </h2>
-            </div>
-
-            <div style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '1.5rem',
-              boxShadow: '0 10px 25px rgba(15,23,42,0.12)',
-              padding: '1.5rem',
-              display: 'flex',
-              alignItems: 'stretch',
-              gap: '1.5rem'
-            }}>
-              {/* Left placeholder block (instead of phone image) */}
-              <div style={{
-                flex: '0 0 180px',
-                borderRadius: '1.25rem',
-                background: 'linear-gradient(to bottom, #22c55e, #16a34a)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#ffffff',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                textAlign: 'center'
-              }}>
-                INDIA'S LARGEST<br />PM-KUSUM PROJECTS
-              </div>
-
-              {/* Right green content panel */}
-              <div style={{
-                flex: '1 1 0%',
-                borderRadius: '1.25rem',
-                backgroundColor: '#22c55e',
-                padding: '1.75rem 2rem',
-                color: '#f9fafb'
-              }}>
-                <h3 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '700',
-                  marginBottom: '0.75rem'
-                }}>
-                  With Sinko Energy, your solar plant can be Commissioned in just 90 days!
-                </h3>
-                <p style={{ fontSize: '0.98rem', marginBottom: '0.5rem', lineHeight: 1.6 }}>
-                  Our team starts with a 10-day preliminary check of land, documents, and financing – if it doesn't meet
-                  criteria, your token money is refunded*. Once approved, our expert EPCM team ensures installation,
-                  testing, and commissioning within 91 days.
-                </p>
-                <p style={{ fontSize: '0.98rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>
-                  Transparent, fast, and backed by Sinko – from land to light, guaranteed.
-                </p>
-                <button
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    padding: '0.55rem 1.6rem',
-                    borderRadius: '999px',
-                    backgroundColor: '#ffffff',
-                    color: '#111827',
-                    fontWeight: 600,
-                    fontSize: '0.95rem',
-                    border: 'none',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Click here
-                  <span style={{ display: 'inline-block', transform: 'translateY(1px)' }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
 
       </main>
       

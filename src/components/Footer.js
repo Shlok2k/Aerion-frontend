@@ -147,27 +147,28 @@ function Footer() {
             gap: '15px',
             marginBottom: '30px'
           }}>
-            <button style={{
-              background: 'linear-gradient(90deg, #22c55e, #16a34a)',
-              color: 'white',
-              border: 'none',
-              padding: '14px 32px',
-              borderRadius: '8px',
-              fontSize: '16px',
-              fontWeight: 600,
-              cursor: 'pointer',
-              transition: 'all 0.3s ease',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              ':hover': {
-                transform: 'translateY(-2px)',
-                boxShadow: '0 10px 20px rgba(34, 197, 94, 0.3)'
-              }
-            }}>
+            <Link
+              to="/contact"
+              style={{
+                background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                color: 'white',
+                border: 'none',
+                padding: '14px 32px',
+                borderRadius: '8px',
+                fontSize: '16px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.3s ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                textDecoration: 'none',
+                boxShadow: '0 10px 20px rgba(229,57,53,0.35)'
+              }}
+            >
               <span>Get Free Quote</span>
               <span>→</span>
-            </button>
+            </Link>
             <button style={{
               background: 'rgba(255, 255, 255, 0.1)',
               color: 'white',

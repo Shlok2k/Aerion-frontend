@@ -86,7 +86,7 @@ function About() {
             position: 'relative',
             lineHeight: '1.7'
           }}>
-            SolarX is revolutionizing India's energy landscape with cutting-edge solar solutions that are sustainable, reliable, and tailored to your needs. Join thousands of satisfied customers who've made the switch to clean energy.
+            Arreion Power is revolutionizing India's energy landscape with cutting-edge solar solutions that are sustainable, reliable, and tailored to your needs. Join thousands of satisfied customers who've made the switch to clean energy.
           </p>
 
 
@@ -103,9 +103,9 @@ function About() {
           }}>
             {[
               { number: '10+', label: 'Years Experience' },
-              { number: '2.5K+', label: 'Projects Completed' },
+              { number: '60K+', label: 'Projects Completed' },
               { number: '98%', label: 'Customer Satisfaction' },
-              { number: '18+', label: 'States Served' }
+              { number: '40+', label: 'States Served' }
             ].map((stat, index) => (
               <div key={index} style={{
                 padding: '0 20px',
@@ -148,7 +148,7 @@ function About() {
           }}>Our Journey in Renewable Energy</h2>
 
           <p style={{ marginBottom: '20px' }}>
-            Established in 2015, SolarX has rapidly grown to become a leading force in India's renewable energy revolution. Our journey began with a simple yet powerful vision: to make sustainable energy solutions accessible to every Indian home and business. What started as a small team of passionate engineers has now transformed into a family of over 200 professionals, united by our commitment to a greener future.
+            Established in 2015, Arreion Power has grown into one of India’s fastest-growing EPC brands in the renewable energy sector. What began as a focused effort toward clean and sustainable development has today evolved into a trusted organization delivering high-quality solar and energy infrastructure solutions across the country.
           </p>
 
           <div style={{
@@ -190,7 +190,7 @@ function About() {
           </div>
 
           <p style={{ marginBottom: '20px' }}>
-            Over the years, we've successfully completed over 2,500+ installations across 18+ states, helping our customers reduce their carbon footprint by an estimated 150,000+ tons of CO₂ annually. Our commitment to quality and innovation has earned us recognition as one of India's fastest-growing solar energy companies.
+           Backed by a strong team of domain experts, we develop, build, own, operate, and consult for utility-scale energy projects for C&I clients and Government PSUs. With 60+ projects across 20+ locations, a 300% YoY revenue growth, and a team of 80+ on-roll and off-roll professionals, we continue to strengthen India’s transition to clean energy.
           </p>
 
           <div style={{
@@ -207,11 +207,13 @@ function About() {
               fontSize: '1.1rem',
               lineHeight: '1.6'
             }}>
-              "At SolarX, we don't just install solar panels - we're building a sustainable future, one roof at a time. Our mission is to empower communities with clean, reliable, and affordable energy solutions that last for generations."
+              "At Arreion Power, we follow a complete turnkey approach — from site survey, design, engineering, procurement, and construction to commissioning and long-term O&M. Our integrated strategy ensures optimized performance, long life, and maximum value for every project."
             </p>
           </div>
           <p>
-            What sets us apart is our commitment to excellence at every step. From the initial consultation to post-installation support, our team ensures a seamless experience. We handle all aspects, including site assessment, system design, government approvals, and maintenance, making the transition to solar energy completely hassle-free for our customers.
+           Whether it is rooftop, ground-mounted, hybrid, or open-access solar solutions, our team ensures seamless execution, high-quality engineering documents, best-in-class equipment selection, and complete technical & financial assistance.
+
+We believe in clean energy, transparent execution, and long-term client partnerships — values that define every project we deliver.
           </p>
         </div>
 
@@ -221,7 +223,7 @@ function About() {
           scrollMarginTop: '80px' // Adjust this value based on your header height
         }}>
           <h2 style={{
-            color: '#dc2626',
+            color: 'black',
             marginBottom: '25px',
             fontSize: '2rem',
             textAlign: 'center'
@@ -235,19 +237,37 @@ function About() {
           }}>
             {[
               {
-                title: 'Residential Solar',
-                description: 'Custom solar solutions for homes that reduce electricity bills by up to 90% with minimal maintenance.',
-                features: ['3-10 kW systems', 'Rooftop installations', 'Battery backup options']
+                title: 'Rooftop Solar Solutions',
+                description:
+                  'Solutions for businesses and institutions to reduce electricity bills with reliable and low-maintenance solar power.',
+                features: [
+                  'CAPEX / OPEX / EMI models',
+                  'Complete turnkey execution (design to commissioning)',
+                  'Performance optimization and O&M services',
+                  'Net-metering enabled systems'
+                ]
               },
               {
-                title: 'Commercial Solar',
-                description: 'Cost-effective solar solutions for businesses to cut operational costs and demonstrate environmental responsibility.',
-                features: ['10 kW - 1 MW systems', 'Shed/rooftop installations', 'Net metering solutions']
+                title: 'Ground-Mount Solar Solutions',
+                description:
+                  'Large-scale solar systems installed on available land areas, designed for high energy generation.',
+                features: [
+                  'Feasibility study and land assessment',
+                  'Engineering, procurement, and construction',
+                  '2D/3D GA layouts, PVSyst simulation',
+                  'Long-term O&M support'
+                ]
               },
               {
-                title: 'Industrial Solar',
-                description: 'Large-scale solar plants for industries looking to significantly reduce energy expenses and carbon footprint.',
-                features: ['1 MW+ systems', 'Captive power plants', 'Open access solar']
+                title: 'Hybrid & Advanced Solar Solutions',
+                description:
+                  'Innovative and future-ready solutions combining multiple clean-energy technologies.',
+                features: [
+                  'Lithium-ion based storage systems',
+                  'Solar-powered EV charging hubs',
+                  'Wind-Solar Hybrid (WSH) plants',
+                  'Group Captive & Open Access models'
+                ]
               }
             ].map((service, index) => (
               <div key={index} style={{
@@ -275,40 +295,34 @@ function About() {
                 <div style={{ padding: '25px' }}>
                   <p style={{
                     margin: '0 0 20px 0',
-                    color: '#7c2d12'
+                    color: 'black'
                   }}>{service.description}</p>
                   <ul style={{
-                    margin: '0',
+                    margin: '0 0 16px 0',
                     paddingLeft: '20px',
-                    color: '#7c2d12'
+                    color: 'black'
                   }}>
                     {service.features.map((feature, i) => (
                       <li key={i} style={{ marginBottom: '8px' }}>{feature}</li>
                     ))}
                   </ul>
-                  <button
-                    onClick={scrollToSolutions}
+                  <div
                     style={{
-                      display: 'block',
-                      width: '100%',
-                      marginTop: '20px',
-                      padding: '12px',
-                      background: 'linear-gradient(135deg, #fb7185, #b91c1c)',
-                      color: 'white',
-                      border: 'none',
-                      borderRadius: '999px',
-                      cursor: 'pointer',
-                      fontWeight: '600',
-                      letterSpacing: '0.02em',
-                      boxShadow: '0 10px 20px rgba(248, 113, 113, 0.45)',
-                      transition: 'all 0.25s ease',
-                      ':hover': {
-                        background: 'linear-gradient(135deg, #f97373, #991b1b)',
-                        transform: 'translateY(-2px)'
-                      }
-                    }}>
-                    View Solution
-                  </button>
+                      marginTop: '4px',
+                      paddingTop: '10px',
+                      borderTop: '1px dashed #e5e7eb',
+                      fontSize: '0.8rem',
+                      color: '#6b7280',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.12em',
+                    }}
+                  >
+                    Ideal for {service.title === 'Rooftop Solar Solutions'
+                      ? 'commercial & institutional rooftops'
+                      : service.title === 'Ground-Mount Solar Solutions'
+                      ? 'utility-scale & ground-mounted projects'
+                      : 'hybrid, storage & open-access models'}
+                  </div>
                 </div>
               </div>
             ))}
@@ -319,14 +333,14 @@ function About() {
         {/* Team Section */}
         <div style={{ marginBottom: '60px' }}>
           <h2 style={{
-            color: '#b91c1c',
+            color: 'black',
             marginBottom: '10px',
             fontSize: '2.3rem',
             textAlign: 'center'
           }}>Client Testimonial</h2>
           <p style={{
             textAlign: 'center',
-            color: '#9f1239',
+            color: 'black',
             marginBottom: '35px',
             fontSize: '1rem'
           }}>

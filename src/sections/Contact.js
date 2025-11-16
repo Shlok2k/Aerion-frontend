@@ -173,7 +173,7 @@ function Contact() {
             <button 
               type="submit"
               style={{
-                background: '#0ea5e9',
+                background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
                 color: 'white',
                 padding: '12px 24px',
                 borderRadius: '8px',
@@ -198,8 +198,8 @@ function Contact() {
 
         {/* Contact Info */}
         <div style={{
-          background: 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)',
-          color: 'white',
+          background: 'linear-gradient(135deg, #fff7f4 0%, #ffe4e1 40%, #ffe9e3 100%)',
+          color: '#7c2d12',
           padding: '50px',
           display: 'flex',
           flexDirection: 'column',

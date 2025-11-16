@@ -156,22 +156,16 @@ const BannerCarousel = () => {
                   padding: '12px 28px',
                   fontSize: '16px',
                   fontWeight: 600,
-                  backgroundColor: '#ffffff',
-                  color: '#333333',
-                  border: '2px solid #ffffff',
-                  borderRadius: '6px',
+                  background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '999px',
                   cursor: 'pointer',
                   transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                   textDecoration: 'none',
                   display: 'inline-block',
                   animation: 'fadeIn 1.2s ease-out',
-                  ':hover': {
-                    backgroundColor: '#FF9999',
-                    color: '#ffffff',
-                    borderColor: '#FF9999',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 4px 15px rgba(255, 153, 153, 0.5)'
-                  }
+                  boxShadow: '0 8px 18px rgba(229,57,53,0.45)'
                 }}
               >
                 {bannerContent[currentIndex].buttonText}
@@ -541,10 +535,11 @@ function Home() {
                   textDecoration: 'none',
                   display: 'inline-block',
                   transition: 'all 0.3s ease',
-                  ':hover': {
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
-                  }
+                  background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                  color: '#ffffff',
+                  borderRadius: 999,
+                  border: 'none',
+                  boxShadow: '0 8px 18px rgba(229,57,53,0.45)'
                 }}
               >
                 Book a Free Site Survey
@@ -556,18 +551,14 @@ function Home() {
                 style={{
                   position: 'relative',
                   zIndex: 2,
-                  background: 'transparent',
-                  border: '1px solid rgba(255,255,255,0.4)',
-                  color: '#fff',
+                  background: 'rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(255,255,255,0.5)',
+                  color: '#ffffff',
                   padding: '12px 24px',
                   textDecoration: 'none',
                   display: 'inline-block',
                   transition: 'all 0.3s ease',
-                  ':hover': {
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-                  }
+                  borderRadius: 999
                 }}
                 onClick={(e) => {
                   // Store that we want to scroll to solutions
@@ -710,7 +701,21 @@ function Home() {
               <div style={{ width:8, height:8, borderRadius:999, background:'#fff' }} />
               <div style={{ fontWeight:700, color:'#ffffff' }}>Ready to go solar? Get a quick quote.</div>
             </div>
-            <NavLink to="/contact" className="btn" style={{ background:'#ffffff', color:'#E74C3C', border:'1px solid rgba(255,255,255,0.3)', padding:'10px 16px', borderRadius:999, fontWeight:700 }}>Get a Quote</NavLink>
+            <NavLink to="/contact" className="btn" style={{
+              background: 'linear-gradient(90deg, #ff6b6b, #e53935)',
+              color: '#ffffff',
+              border: 'none',
+              padding: '10px 16px',
+              borderRadius: 999,
+              fontWeight: 700,
+              boxShadow: '0 6px 14px rgba(0,0,0,0.18)',
+              ':hover': {
+                transform: 'translateY(-2px)',
+                boxShadow: '0 12px 24px rgba(0,0,0,0.25)'
+              }
+            }}>
+              Get a Quote
+            </NavLink>
           </div>
         </section>
       </div>
@@ -765,8 +770,35 @@ function Home() {
                   ))}
                 </div>
                 <div style={{ display:'flex', gap:10, marginTop:12, flexWrap:'wrap' }}>
-                  <NavLink to={`/contact?step=${procSteps[procStep].key}`} className="btn" style={{ background: 'linear-gradient(90deg, #ff6b6b, #ff8e8e)', color: 'white', border: '1px solid #ff4d4d', fontWeight: 600, boxShadow: '0 2px 8px rgba(255, 100, 100, 0.2)' }}>Talk to an Expert</NavLink>
-                  <NavLink to={`/solutions?step=${procSteps[procStep].key}`} className="btn" style={{ background:'#fff0f0', border:'1px solid #ffd6d6', color: '#d32f2f', fontWeight: 500 }}>See Solutions</NavLink>
+                  <NavLink
+                    to={`/contact?step=${procSteps[procStep].key}`}
+                    className="btn"
+                    style={{
+                      background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                      color: 'white',
+                      border: 'none',
+                      fontWeight: 600,
+                      boxShadow: '0 8px 18px rgba(229,57,53,0.35)',
+                      borderRadius: 999,
+                      padding: '10px 18px'
+                    }}
+                  >
+                    Talk to an Expert
+                  </NavLink>
+                  <NavLink
+                    to={`/solutions?step=${procSteps[procStep].key}`}
+                    className="btn"
+                    style={{
+                      background: '#fff0f0',
+                      border: '1px solid #ffd6d6',
+                      color: '#d32f2f',
+                      fontWeight: 500,
+                      borderRadius: 999,
+                      padding: '10px 18px'
+                    }}
+                  >
+                    See Solutions
+                  </NavLink>
                 </div>
               </div>
               <div
@@ -946,6 +978,15 @@ function Home() {
                     key={v.t}
                     onClick={() => setActiveCard(v.t)}
                     className={`dna-list-item ${activeCard === v.t ? 'active' : ''}`}
+                    onMouseEnter={(e) => {
+                      // e.currentTarget.style.background = 'linear-gradient(90deg,#ffe9dc,#ffe0cf)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background =
+                        activeCard === v.t
+                          ? 'linear-gradient(90deg,#f0fffb,#f3fff7)'
+                          : '#fff';
+                    }}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -962,7 +1003,19 @@ function Home() {
                     }}
                     aria-pressed={activeCard === v.t}
                   >
-                    <div style={{ width:40, height:40, borderRadius:10, display:'grid', placeItems:'center', background: activeCard===v.t ? 'linear-gradient(135deg,#ecfdf5,#dcfce7)' : 'linear-gradient(135deg,#f7fafc,#ffffff)' }}>
+                    <div
+                      style={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: 10,
+                        display: 'grid',
+                        placeItems: 'center',
+                        background:
+                          activeCard === v.t
+                            ? 'linear-gradient(135deg,#ffe2cf,#ffd1b8)'
+                            : 'linear-gradient(135deg,#fff7f2,#fffdf9)',
+                      }}
+                    >
                       {v.icon === 'hand' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 13V7a2 2 0 1 1 4 0v6"/><path d="M12 13V5a2 2 0 1 1 4 0v8"/><path d="M16 13V9a2 2 0 1 1 4 0v2"/><path d="M6 12v-1a2 2 0 1 1 4 0v2"/><path d="M5 15c0 4 3 6 7 6s7-2 7-6"/></svg>}
                       {v.icon === 'rocket' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 13s3-1 5-3 3-5 3-5 2 1 4 3 3 5 3 5-3 1-5 3-3 5-3 5-2-1-4-3-3-5-3-5Z"/><path d="M9 15l-2 2"/><path d="M15 9l2-2"/></svg>}
                       {v.icon === 'leaf' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 3a8 8 0 0 0 10 10C21 17 17 21 12 21 7 21 3 17 3 12 3 7 7 3 11 3Z"/><path d="M12 3v18"/></svg>}
@@ -985,15 +1038,21 @@ function Home() {
                     overflow: 'hidden'
                   }}>
                     <div style={{ display:'flex', alignItems:'flex-start', gap:16 }}>
-                      <div className="icon-wrap" style={{ 
-                        width: 56, 
-                        height: 56, 
-                        borderRadius: 14, 
-                        background: 'linear-gradient(135deg, rgba(255, 200, 200, 0.2), rgba(255, 180, 180, 0.15))',
-                        display: 'grid', 
+                      <div
+                      className="icon-wrap"
+                      style={{
+                        width: 56,
+                        height: 56,
+                        borderRadius: 14,
+                        background:
+                          activeCard === v.t
+                            ? 'linear-gradient(135deg, #ffe9dc, #ffe0cf)'
+                            : 'linear-gradient(135deg, #fff8f2, #fffdf8)',
+                        display: 'grid',
                         placeItems: 'center',
-                        boxShadow: 'inset 0 2px 4px rgba(255, 150, 150, 0.1)'
-                      }}>
+                        boxShadow: 'inset 0 2px 4px rgba(255, 184, 150, 0.15)',
+                      }}
+                    >
                         {v.icon === 'hand' && <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 13V7a2 2 0 1 1 4 0v6"/><path d="M12 13V5a2 2 0 1 1 4 0v8"/><path d="M16 13V9a2 2 0 1 1 4 0v2"/><path d="M6 12v-1a2 2 0 1 1 4 0v2"/><path d="M5 15c0 4 3 6 7 6s7-2 7-6"/></svg>}
                         {v.icon === 'rocket' && <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 13s3-1 5-3 3-5 3-5 2 1 4 3 3 5 3 5-3 1-5 3-3 5-3 5-2-1-4-3-3-5-3-5Z"/><path d="M9 15l-2 2"/><path d="M15 9l2-2"/></svg>}
                         {v.icon === 'leaf' && <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 3a8 8 0 0 0 10 10C21 17 17 21 12 21 7 21 3 17 3 12 3 7 7 3 11 3Z"/><path d="M12 3v18"/></svg>}
@@ -1002,7 +1061,24 @@ function Home() {
                       <div style={{ flex: 1 }}>
                         <div style={{ display:'flex', alignItems:'center', gap:12 }}>
                           <h3 style={{ margin: 0 }}>{v.t}</h3>
-                          {v.t === 'Client Focus' && <span className="recommend-badge">Recommended</span>}
+                          {v.t === 'Client Focus' && (
+                            <span
+                              className="recommend-badge"
+                              style={{
+                                padding: '4px 10px',
+                                borderRadius: 999,
+                                fontSize: 11,
+                                fontWeight: 600,
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.12em',
+                                background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                                color: '#ffffff',
+                                boxShadow: '0 4px 10px rgba(229,57,53,0.35)',
+                              }}
+                            >
+                              Recommended
+                            </span>
+                          )}
                         </div>
                         {v.points && (
                           <ul className="dna-points" style={{ marginTop: 10, color: 'var(--solar-muted)', lineHeight: 1.6, paddingLeft: 16 }}>
@@ -1012,7 +1088,28 @@ function Home() {
                           </ul>
                         )}
                         {v.t === 'Client Focus' && (
-                          <button className="client-cta" onClick={(e)=>{ e.stopPropagation(); window.location.href='/contact'; }} aria-label="Contact us">Talk to an Expert →</button>
+                          <button
+                            className="client-cta"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              window.location.href = '/contact';
+                            }}
+                            aria-label="Contact us"
+                            style={{
+                              marginTop: 12,
+                              padding: '10px 18px',
+                              borderRadius: 999,
+                              border: 'none',
+                              background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                              color: '#ffffff',
+                              fontWeight: 600,
+                              fontSize: 14,
+                              cursor: 'pointer',
+                              boxShadow: '0 8px 18px rgba(229,57,53,0.35)',
+                            }}
+                          >
+                            Talk to an Expert →
+                          </button>
                         )}
                       </div>
                     </div>
@@ -1368,19 +1465,21 @@ function Home() {
             marginBottom: '60px',
             textAlign: 'center'
           }}>
-            <span style={{
-              display: 'inline-block',
-              background: 'linear-gradient(90deg, #0ea5e9, #22c55e)',
-              color: 'white',
-              padding: '8px 20px',
-              borderRadius: '50px',
-              fontSize: '14px',
-              fontWeight: 600,
-              marginBottom: '16px',
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
-              boxShadow: '0 4px 15px rgba(14, 165, 233, 0.2)'
-            }}>
+            <span
+              style={{
+                display: 'inline-block',
+                background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                color: '#ffffff',
+                padding: '8px 24px',
+                borderRadius: 999,
+                fontSize: '14px',
+                fontWeight: 600,
+                marginBottom: '16px',
+                letterSpacing: '1px',
+                textTransform: 'uppercase',
+                boxShadow: '0 6px 16px rgba(229,57,53,0.35)',
+              }}
+            >
               Why Choose Us
             </span>
             <h2 style={{ 
@@ -1751,7 +1850,7 @@ function Home() {
                     {item.icon}
                   </div>
                   <div style={{
-                    color: '#8b4513',
+                    color: 'black',
                     fontSize: '15px',
                     textAlign: 'center',
                     fontWeight: '500',
@@ -2708,7 +2807,7 @@ function Home() {
               <NavLink 
                 to="/contact"
                 style={{
-                  background: 'linear-gradient(90deg, #0ea5e9, #3b82f6)',
+                  background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
                   color: 'white',
                   border: 'none',
                   padding: '14px 32px',
@@ -2721,7 +2820,7 @@ function Home() {
                   transition: 'all 0.3s ease',
                   ':hover': {
                     transform: 'translateY(-2px)',
-                    boxShadow: '0 10px 20px rgba(14, 165, 233, 0.3)'
+                    boxShadow: '0 10px 20px rgba(229,57,53,0.35)'
                   }
                 }}
               >

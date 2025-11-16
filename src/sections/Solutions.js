@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FiSun, FiZap, FiHome, FiHardDrive, FiTrendingUp, FiShield, FiCheckCircle, FiDollarSign, FiClock, FiAward, FiArrowRight } from 'react-icons/fi';
+import residentialImage from '../assets/images/residentialimages.jpg';
+import industrialImage from '../assets/images/industrialimages.jpg';
+import agricultureImage from '../assets/images/agricultureimages.jpg';
 
 function Solutions() {
   const [activeTab, setActiveTab] = useState('residential');
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleResize = () => {
@@ -21,6 +26,7 @@ function Solutions() {
       icon: <FiHome className="solution-icon" />,
       highlight: "Power Your Home with Sunshine",
       description: "Transform your home into an energy-efficient haven with our customized rooftop solar solutions. Enjoy up to 90% reduction in electricity bills while contributing to a greener planet.",
+      image: residentialImage,
       features: [
         { text: "3-10 kW systems", icon: <FiCheckCircle /> },
         { text: "Smart energy monitoring", icon: <FiZap /> },
@@ -35,6 +41,7 @@ function Solutions() {
       icon: <FiHardDrive className="solution-icon" />,
       highlight: "Power Your Business Growth",
       description: "High-capacity solar plants designed for businesses seeking to reduce operational costs and achieve sustainability goals with attractive ROI.",
+      image: industrialImage,
       features: [
         { text: "50kW to 5MW+ capacity", icon: <FiCheckCircle /> },
         { text: "OPEX/PPA financing", icon: <FiZap /> },
@@ -49,6 +56,7 @@ function Solutions() {
       icon: <FiSun className="solution-icon" />,
       highlight: "Empowering Farmers with Solar",
       description: "Reliable solar pump solutions for irrigation, helping farmers reduce dependency on grid power and diesel generators.",
+      image: agricultureImage,
       features: [
         { text: "3HP to 10HP solar pumps", icon: <FiCheckCircle /> },
         { text: "KUSUM scheme benefits", icon: <FiZap /> },
@@ -95,7 +103,7 @@ function Solutions() {
           </span>
           <h2 style={{ 
             fontSize: isMobile ? '1.8rem' : '2.5rem',
-            color: '#7c2d12',
+            color: 'black',
             margin: '0 0 15px',
             fontWeight: '800',
             lineHeight: '1.2',
@@ -107,7 +115,7 @@ function Solutions() {
             maxWidth: '700px', 
             margin: '0 auto',
             fontSize: isMobile ? '1rem' : '1.1rem',
-            color: '#92400e',
+            color: 'black',
             lineHeight: '1.7',
             padding: isMobile ? '0 10px' : '0'
           }}>
@@ -136,9 +144,9 @@ function Solutions() {
                 borderRadius: '8px',
                 border: 'none',
                 background: activeTab === solution.id
-                  ? 'linear-gradient(135deg, #fed7aa, #fb923c)'
+                  ? 'linear-gradient(90deg,#ff6b6b,#e53935)'
                   : '#fff1eb',
-                color: activeTab === solution.id ? '#7c2d12' : '#78350f',
+                color: activeTab === solution.id ? '#ffffff' : '#78350f',
                 fontWeight: '600',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
@@ -156,7 +164,7 @@ function Solutions() {
               }}
             >
               <span style={{
-                color: activeTab === solution.id ? '#7c2d12' : '#f97316',
+                color: activeTab === solution.id ? '#ffffff' : '#f97316',
                 display: 'flex',
                 alignItems: 'center'
               }}>
@@ -293,12 +301,14 @@ function Solutions() {
                 </div>
                 <div style={{
                   display: 'flex',
-                  flexDirection: isMobile ? 'column' : 'row',
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                   gap: '15px',
-                  marginTop: isMobile ? '30px' : '0'
+                  marginTop: isMobile ? '30px' : '10px'
                 }}>
-                  <button style={{
-                    background: 'linear-gradient(135deg, #fb923c, #c2410c)',
+                  <button onClick={() => navigate(`/contact?solution=${solution.id}`)} style={{
+                    background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
                     color: 'white',
                     border: 'none',
                     padding: isMobile ? '14px 20px' : '14px 28px',
@@ -320,126 +330,39 @@ function Solutions() {
                     {solution.cta}
                     <FiArrowRight />
                   </button>
-                  {!isMobile && (
-                    <button style={{
-                      background: 'white',
-                      color: '#c2410c',
-                      border: '1px solid #fed7aa',
-                      padding: '14px 24px',
-                      borderRadius: '8px',
-                      fontSize: '0.95rem',
-                      fontWeight: '600',
-                      cursor: 'pointer',
-                      transition: 'all 0.3s ease',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      ':hover': {
-                        background: '#fff7ed',
-                        borderColor: '#fdba74'
-                      }
-                    }}>
-                      Learn More
-                    </button>
-                  )}
                 </div>
               </div>
               <div style={{
                 background: '#fff7f4',
                 borderRadius: '12px',
-                padding: isMobile ? '25px 20px' : '30px',
+                padding: isMobile ? '20px' : '24px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
                 marginTop: isMobile ? '20px' : '0',
                 border: '1px solid #e2e8f0'
               }}>
-                <div style={{
-                  position: 'absolute',
-                  top: '-50px',
-                  right: '-50px',
-                  width: '200px',
-                  height: '200px',
-                  borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(248, 113, 113, 0.18) 0%, rgba(255,255,255,0) 70%)'
-                }}></div>
-                <div style={{
-                  fontSize: '5rem',
-                  color: '#fb923c',
-                  opacity: '0.1',
-                  position: 'absolute',
-                  zIndex: 1
-                }}>
-                  {solution.icon}
-                </div>
-                <div style={{
-                  position: 'relative',
-                  zIndex: 2,
-                  textAlign: 'center',
-                  padding: '20px',
-                  width: '100%'
-                }}>
-                  <div style={{
-                    fontSize: '4rem',
-                    marginBottom: '20px',
-                    color: '#f97316',
-                    lineHeight: '1'
-                  }}>
-                    {solution.icon}
-                  </div>
-                  <h4 style={{
-                    fontSize: '1.5rem',
-                    color: '#7c2d12',
-                    margin: '0 0 10px',
-                    fontWeight: '700'
-                  }}>
-                    {solution.title}
-                  </h4>
-                  <p style={{
-                    color: '#9a3412',
-                    margin: '0 0 20px',
-                    fontSize: '0.95rem'
-                  }}>
-                    {solution.highlight}
-                  </p>
-                  <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(2, 1fr)',
-                    gap: '15px',
-                    marginTop: '30px'
-                  }}>
-                    {[1, 2, 3, 4].map((item) => (
-                      <div key={item} style={{
-                        background: 'white',
-                        padding: '12px',
-                        borderRadius: '8px',
-                        textAlign: 'center',
-                        boxShadow: '0 2px 8px rgba(0,0,0,0.05)'
-                      }}>
-                        <div style={{
-                          width: '40px',
-                          height: '40px',
-                          background: '#ffe4e6',
-                          borderRadius: '50%',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          margin: '0 auto 10px',
-                          color: '#f97316',
-                          fontSize: '1.2rem'
-                        }}>
-                          {item}
-                        </div>
-                        <span style={{
-                          fontSize: '0.85rem',
-                          color: '#92400e',
-                          fontWeight: '500'
-                        }}>
-                          Benefit {item}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                {/* Only image in this box, filling the area similar to previous content */}
+                <div
+                  style={{
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    width: '100%',
+                    height: isMobile ? '260px' : '280px',
+                    boxShadow: '0 12px 30px rgba(15,23,42,0.12)',
+                    backgroundColor: '#000'
+                  }}
+                >
+                  <img
+                    src={solution.image}
+                    alt={solution.title}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block'
+                    }}
+                  />
                 </div>
               </div>
             </div>
@@ -624,7 +547,7 @@ function Solutions() {
               {/* Header band */}
               <div
                 style={{
-                  background: 'linear-gradient(90deg, #f97316, #facc15)',
+                  background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
                   borderRadius: '999px',
                   padding: isMobile ? '10px 16px' : '12px 24px',
                   color: 'white',
@@ -735,6 +658,278 @@ function Solutions() {
             </div>
           </div>
 
+        </div>
+      </div>
+
+      {/* Additional Services Section (with imagery) */}
+      <div
+        style={{
+          marginTop: isMobile ? '50px' : '80px',
+          padding: isMobile ? '40px 15px 20px' : '60px 20px 50px',
+          background: 'linear-gradient(180deg,#fef2f2 0%,#ffffff 40%,#f9fafb 100%)',
+          borderTop: '1px solid #fee2e2',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1200px',
+            margin: '0 auto',
+          }}
+        >
+          {/* Title + Description */}
+          <div
+            style={{
+              textAlign: 'center',
+              marginBottom: isMobile ? '24px' : '32px',
+            }}
+          >
+            <span
+              style={{
+                display: 'inline-block',
+                padding: '6px 18px',
+                borderRadius: 999,
+                background: '#fee2e2',
+                color: '#b91c1c',
+                fontSize: '0.85rem',
+                fontWeight: 600,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Extended Services
+            </span>
+            <h2
+              style={{
+                margin: '10px 0 8px',
+                fontSize: isMobile ? '1.8rem' : '2.2rem',
+                fontWeight: 800,
+                color: '#0f172a',
+              }}
+            >
+              Other Energy & Infra Services
+            </h2>
+            <p
+              style={{
+                margin: 0,
+                marginTop: '6px',
+                color: '#64748b',
+                fontSize: isMobile ? '0.95rem' : '1.05rem',
+              }}
+            >
+              Beyond solar, we support power infrastructure, wind, hydrogen and civil works for end-to-end projects.
+            </p>
+          </div>
+
+          {/* Imagery strip */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+              gap: isMobile ? '10px' : '14px',
+              marginBottom: isMobile ? '24px' : '32px',
+            }}
+          >
+            <div
+              style={{
+                borderRadius: isMobile ? '18px' : '22px',
+                overflow: 'hidden',
+                position: 'relative',
+                minHeight: isMobile ? '140px' : '180px',
+                backgroundImage:
+                  "url('https://images.unsplash.com/photo-1582719478250-cc578ecca486?auto=format&fit=crop&w=900&q=80')",
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                boxShadow: '0 16px 40px rgba(15,23,42,0.35)',
+              }}
+            >
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(135deg, rgba(15,23,42,0.75) 0%, rgba(15,23,42,0.15) 60%, rgba(15,23,42,0) 100%)',
+                }}
+              />
+              <div
+                style={{
+                  position: 'relative',
+                  padding: isMobile ? '16px 16px 18px' : '18px 22px 20px',
+                  color: '#f9fafb',
+                  maxWidth: '260px',
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    opacity: 0.85,
+                    marginBottom: '6px',
+                  }}
+                >
+                  ENERGY INFRA
+                </div>
+                <div
+                  style={{
+                    fontSize: isMobile ? '1.05rem' : '1.2rem',
+                    fontWeight: 700,
+                    lineHeight: 1.4,
+                  }}
+                >
+                  High-voltage, wind & hybrid assets under one roof.
+                </div>
+              </div>
+            </div>
+
+            <div
+              style={{
+                borderRadius: isMobile ? '18px' : '22px',
+                overflow: 'hidden',
+                position: 'relative',
+                minHeight: isMobile ? '140px' : '180px',
+                backgroundImage:
+                  "url('https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80')",
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                boxShadow: '0 16px 40px rgba(15,23,42,0.28)',
+              }}
+            >
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(225deg, rgba(15,23,42,0.75) 0%, rgba(15,23,42,0.18) 55%, rgba(15,23,42,0) 100%)',
+                }}
+              />
+              <div
+                style={{
+                  position: 'relative',
+                  padding: isMobile ? '16px 16px 18px' : '18px 22px 20px',
+                  color: '#f9fafb',
+                  maxWidth: '260px',
+                  marginLeft: isMobile ? '0' : 'auto',
+                  textAlign: isMobile ? 'left' : 'right',
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    opacity: 0.85,
+                    marginBottom: '6px',
+                  }}
+                >
+                  CIVIL & MEP
+                </div>
+                <div
+                  style={{
+                    fontSize: isMobile ? '1.05rem' : '1.2rem',
+                    fontWeight: 700,
+                    lineHeight: 1.4,
+                  }}
+                >
+                  Infra, buildings & utilities that support your plants.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Service lists */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+              gap: isMobile ? '18px' : '22px',
+              alignItems: 'stretch',
+            }}
+          >
+            {/* Other Energy Infra Services */}
+            <div
+              style={{
+                background: '#ffffff',
+                borderRadius: '18px',
+                boxShadow: '0 10px 32px rgba(248,113,113,0.18)',
+                border: '1px solid #fee2e2',
+                padding: isMobile ? '18px 18px 20px' : '20px 22px 22px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '6px 14px',
+                  borderRadius: 999,
+                  background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                  color: '#f9fafb',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  marginBottom: '10px',
+                }}
+              >
+                Other Energy Infra Services
+              </div>
+              <ul
+                style={{
+                  margin: 0,
+                  paddingLeft: '18px',
+                  color: '#4b5563',
+                  fontSize: '0.95rem',
+                  lineHeight: 1.7,
+                }}
+              >
+                <li>Power transmission and distribution</li>
+                <li>Wind energy solutions</li>
+                <li>RTC (Round-the-Clock) power solutions</li>
+                <li>Biofuels and alternative fuels</li>
+                <li>Hydrogen & green fuels infrastructure</li>
+                <li>Electric vehicle charging stations</li>
+                <li>Waste-to-energy projects</li>
+                <li>Other OEM-based energy solutions</li>
+              </ul>
+            </div>
+
+            {/* Infra Services */}
+            <div
+              style={{
+                background: '#ffffff',
+                borderRadius: '18px',
+                boxShadow: '0 10px 32px rgba(148,163,184,0.25)',
+                border: '1px solid #e5e7eb',
+                padding: isMobile ? '18px 18px 20px' : '20px 22px 22px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '6px 14px',
+                  borderRadius: 999,
+                  background: 'linear-gradient(90deg,#ff6b6b,#e53935)',
+                  color: '#f9fafb',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  marginBottom: '10px',
+                }}
+              >
+                Infra Services
+              </div>
+              <ul
+                style={{
+                  margin: 0,
+                  paddingLeft: '18px',
+                  color: '#4b5563',
+                  fontSize: '0.95rem',
+                  lineHeight: 1.7,
+                }}
+              >
+                <li>Civil engineering structures and roads construction</li>
+                <li>Industrial and commercial building construction</li>
+                <li>MEP (Mechanical, Electrical & Plumbing) services</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
